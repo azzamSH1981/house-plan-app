@@ -31,6 +31,13 @@ jobs:
       - name: Generate Android platform files
         run: flutter create --platforms=android --org com.ruralhouse --project-name house_plan .
 
+      - name: Upgrade Android Gradle plugin
+        run: |
+          sed -i -E 's/(com\.android\.application"\)?) version "[^"]*"/\1 version "8.3.2"/' android/settings.gradle* 
+          sed -i -E 's#gradle-[0-9.]+-(all|bin)\.zip#gradle-8.7-all.zip#' android/gradle/wrapper/gradle-wrapper.properties
+          grep -h "com.android.application" android/settings.gradle*
+          grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
+
       - name: Set app name
         run: sed -i 's/android:label="[^"]*"/android:label="مخطط البيت"/' android/app/src/main/AndroidManifest.xml
 
