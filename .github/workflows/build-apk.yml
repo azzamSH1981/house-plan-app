@@ -39,7 +39,10 @@ jobs:
           grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Set app name
-        run: sed -i 's/android:label="[^"]*"/android:label="مخطط البيت"/' android/app/src/main/AndroidManifest.xml
+        run: |
+          sed -i 's/android:label="[^"]*"/android:label="مخطط البيت"/' android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.INTERNET' android/app/src/main/AndroidManifest.xml || sed -i '0,/<application/s##<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' android/app/src/main/AndroidManifest.xml
+          head -5 android/app/src/main/AndroidManifest.xml
 
       - run: flutter pub get
 
