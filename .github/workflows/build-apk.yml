@@ -61,6 +61,6 @@ jobs:
         run: |
           cp build/app/outputs/flutter-apk/app-release.apk house-plan.apk
           gh release delete latest -R ${{ github.repository }} --yes --cleanup-tag || true
-          gh release create latest house-plan.apk -R ${{ github.repository }} --title "مخطط البيت - آخر نسخة" --notes "بناء رقم ${{ github.run_number }}" --latest
+          gh release create latest house-plan.apk house-plan.html -R ${{ github.repository }} --title "مخطط البيت - آخر نسخة" --notes "بناء رقم ${{ github.run_number }}" --latest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
