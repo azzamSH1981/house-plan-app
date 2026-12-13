@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -52,3 +55,12 @@ jobs:
         with:
           name: house-plan-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Publish APK as public release
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk house-plan.apk
+          gh release delete latest -R ${{ github.repository }} --yes --cleanup-tag || true
+          gh release create latest house-plan.apk -R ${{ github.repository }} --title "مخطط البيت - آخر نسخة" --notes "بناء رقم ${{ github.run_number }}" --latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
